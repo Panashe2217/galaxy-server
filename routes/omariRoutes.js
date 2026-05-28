@@ -2,6 +2,10 @@ const express = require('express');
 const router = express.Router();
 const omariController = require('../controllers/omariController');
 
+// Add this test route at the very top
+omariRoutes.get('/test', (req, res) => {
+  res.json({ message: 'Omari routes are working!' });
+});
 // POST /api/omari/auth    — Step 1: initiate transaction, get OTP reference
 router.post('/auth', omariController.auth);
 
