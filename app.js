@@ -6,6 +6,18 @@ const omariRoutes = require('./routes/omariRoutes');
 
 const app = express();
 
+app.get('/', (req, res) => {
+  res.json({ 
+    message: 'Galaxy Server is running!',
+    status: 'online',
+    time: new Date().toISOString()
+  });
+});
+
+app.get('/test', (req, res) => {
+  res.json({ success: true, message: 'Server is working!' });
+});
+
 // ✅ Apply CORS globally — allow local dev + production domains
 app.use(cors({
   origin: [
