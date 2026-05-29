@@ -2,21 +2,22 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const paymentRoutes = require('./routes/paymentRoutes');
-const omariRoutes = require('./routes/omariRoutes');
 
 const app = express();
 
 app.get('/', (req, res) => {
-  res.json({ 
+  // Get local time for Zimbabwe (UTC+2)
+  const now = new Date();
+  const localTime = new Date(now.getTime() + (2 * 60 * 60 * 1000));
+  
+  res.json({
     message: 'Galaxy Server is running!',
     status: 'online',
-    time: new Date().toISOString()
+    time: localTime.toISOString().replace('Z', '+02:00'),
+    localTime: now.toLocaleString('en-ZA', { timeZone: 'Africa/Maputo' })
   });
 });
 
-app.get('/test', (req, res) => {
-  res.json({ success: true, message: 'Server is working!' });
-});
 
 // ✅ Apply CORS globally — allow local dev + production domains
 app.use(cors({
@@ -45,8 +46,7 @@ app.use('/api/payments/webhook',
 // ✅ Other payment routes
 app.use('/api/payments', paymentRoutes);
 
-// ✅ O'mari payment routes (separate from Paynow)
-app.use('/api/omari', omariRoutes);
+
 
 const PORT = process.env.PORT || 5050;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
